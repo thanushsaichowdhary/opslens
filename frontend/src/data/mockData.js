@@ -7,13 +7,19 @@ const groups = [
 ];
 
 const overrides = {
-  "LAB2-PC07": { status:"critical", cpu:42, ram:76, disk:94, reason:"Disk 94% full", duration:"18 min" },
-  "ACC-LT-03": { status:"warning", cpu:36, ram:88, disk:61, reason:"Memory usage at 88%", duration:"7 min" },
-  "LAB1-PC11": { status:"warning", cpu:79, ram:54, disk:48, reason:"CPU usage at 79%", duration:"4 min" },
-  "LIB-PC-02": { status:"offline", cpu:18, ram:42, disk:67, reason:"Device is offline", duration:"Last seen 26 min ago" },
-  "LAB2-PC03": { status:"offline", cpu:11, ram:39, disk:52 },
-  "ACC-WS-08": { status:"offline", cpu:8, ram:31, disk:43 },
-  "LAB1-PC04": { status:"warning", cpu:68, ram:72, disk:70, reason:"CPU usage elevated", duration:"3 min" }
+  "LAB2-PC07": {
+    status:"critical", cpu:42, ram:76, disk:94, reason:"Disk is nearly full",
+    duration:"18 min", nextStep:"Clear temporary files or expand the system volume."
+  },
+  "ACC-LT-03": {
+    status:"warning", cpu:36, ram:88, disk:61, reason:"Memory usage is elevated",
+    duration:"7 min", nextStep:"Review memory-heavy processes and close unused apps."
+  },
+  "LIB-PC-02": {
+    status:"offline", cpu:18, ram:42, disk:67, reason:"Device stopped reporting",
+    duration:"26 min", lastSeen:"26 min ago",
+    nextStep:"Check power and network connectivity, then restart the agent."
+  }
 };
 
 export const devices = groups.flatMap((group, g) =>
